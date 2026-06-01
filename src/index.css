@@ -1,0 +1,369 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* ==========================================================================
+   Premium Design Token System (Evergreen Schedule Hub)
+   ========================================================================== */
+
+:root {
+  --brand-navy: #030712;
+  --brand-navy-medium: #0a1628;
+  --brand-gold: #f0a500;
+  --brand-gold-hover: #cc8d00;
+  --border-premium-light: #1f3d6b;
+}
+
+/* 1. Body Base Configuration (Strictly Dark Midnight Theme) */
+html,
+body,
+#root {
+  font-family: "Outfit", sans-serif;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  background-color: #030712 !important;
+  color: #ffffff !important;
+  color-scheme: dark;
+}
+
+/* Force dark mode states forever */
+.dark,
+.dark body,
+html.dark,
+html.dark body {
+  background-color: #030712 !important;
+  color: #ffffff !important;
+}
+
+/* Ensure container backgrounds match the active mode backdrop */
+.min-h-screen,
+.bg-slate-50,
+.bg-neutral-50,
+.bg-sky-50,
+.bg-linear-to-b,
+.dark .min-h-screen,
+.dark .bg-slate-50,
+.dark .bg-neutral-50,
+.dark .bg-sky-50,
+.dark .bg-linear-to-b {
+  background-color: #030712 !important;
+  background-image: none !important;
+}
+
+/* ==========================================================================
+   LIGHT MODE DESIGNS - Crisp, Readable & High Contrast (Default States)
+   ========================================================================== */
+
+/* Buttons: Premium bold deep navy with gold highlights and supreme readability */
+button.bg-indigo-600,
+button.bg-indigo-650,
+button.bg-linear-to-r,
+.bg-indigo-650,
+.bg-indigo-600,
+.bg-indigo-700,
+.bg-emerald-600,
+.bg-violet-600,
+.bg-indigo-600\/90 {
+  background-color: var(--brand-navy) !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  border: 1.5px solid var(--brand-navy) !important;
+  box-shadow: 0 4px 12px rgba(10, 22, 40, 0.1) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+button.bg-indigo-600:hover,
+button.bg-indigo-650:hover,
+.bg-indigo-600:hover,
+.bg-indigo-700:hover {
+  background-color: var(--brand-navy-medium) !important;
+  border-color: var(--brand-navy-medium) !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 6px 16px rgba(10, 22, 40, 0.18) !important;
+}
+
+/* Light mode primary badge and accent structures */
+.text-indigo-600,
+.text-indigo-650,
+.text-indigo-500 {
+  color: var(--brand-navy) !important;
+}
+
+/* Custom view list toggles active state in light mode */
+.view-toggle-active {
+  background-color: var(--brand-navy) !important;
+  color: #ffffff !important;
+}
+
+/* Gold details or indicators in Light Mode */
+.text-amber-550,
+.text-amber-600,
+.text-yellow-600 {
+  color: var(--brand-gold) !important;
+}
+
+
+/* ==========================================================================
+   DARK MODE OVERRIDES - Scoped meticulously within `.dark` block 
+   ========================================================================== */
+
+/* Direct, isolated selector scopes so we do not bleed back to Light mode */
+.dark .bg-white,
+.dark .dark\:bg-neutral-850,
+.dark .dark\:bg-neutral-900,
+.dark .bg-slate-50\/50,
+.dark .bg-neutral-900,
+.dark .bg-neutral-50,
+.dark .bg-slate-50,
+.dark .bg-sky-50,
+.dark .dark\:bg-neutral-800 {
+  background-color: #0a1628 !important;
+  border-color: #1f3d6b !important;
+  color: #ffffff !important;
+}
+
+/* Ensure neutral background badges and containers stand out with medium navy in dark mode */
+.dark .bg-neutral-100,
+.dark .bg-neutral-200 {
+  background-color: var(--brand-navy-medium) !important;
+  border-color: #1f3d6b !important;
+  color: #ffffff !important;
+}
+
+/* Force children within dark mode neutral elements to inherit readable white/gold font color */
+.dark .bg-neutral-100 *,
+.dark .bg-neutral-200 * {
+  color: #ffffff !important;
+}
+
+/* Clean border overrides inside dark container cards */
+.dark .border,
+.dark .border-b,
+.dark .border-t,
+.dark .border-l,
+.dark .border-r,
+.dark .border-sky-100,
+.dark .border-neutral-200,
+.dark .border-neutral-250,
+.dark .border-neutral-300,
+.dark .border-neutral-700,
+.dark .border-neutral-750,
+.dark .border-neutral-850,
+.dark .dark\:border-neutral-800,
+.dark .border-indigo-150 {
+  border-color: #1f3d6b !important;
+}
+
+/* Restructuring input fields in dark mode for extreme legibility */
+.dark input,
+.dark select,
+.dark textarea,
+.dark option,
+.dark input.bg-white,
+.dark select.bg-white,
+.dark textarea.bg-white {
+  background-color: #081220 !important;
+  border-color: #1f3d6b !important;
+  color: #ffffff !important;
+}
+
+.dark input:focus,
+.dark select:focus,
+.dark textarea:focus {
+  border-color: var(--brand-gold) !important;
+  box-shadow: 0 0 0 1px var(--brand-gold) !important;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #6b82a6 !important;
+}
+
+/* Header & Footer navigation updates in dark mode */
+.dark header,
+.dark footer,
+.dark .bg-white\/90,
+.dark .dark\:bg-neutral-900\/90 {
+  background-color: rgba(10, 22, 40, 0.95) !important;
+  border-color: #1f3d6b !important;
+  backdrop-filter: blur(12px) !important;
+}
+
+/* Semi-transparent overlays styled beautifully inside dark backdrop */
+.dark .bg-white\/70,
+.dark .bg-white\/80 {
+  background-color: rgba(16, 33, 61, 0.85) !important;
+  border-color: #1f3d6b !important;
+}
+
+/* Muted or balanced texts inside dark layouts */
+.dark .text-neutral-500,
+.dark .text-neutral-400,
+.dark .text-neutral-450,
+.dark .dark\:text-neutral-400,
+.dark .text-gray-500,
+.dark .text-slate-500,
+.dark .text-neutral-600 {
+  color: #9bb7e3 !important;
+}
+
+/* Text elements of high contrast mapped back to crisp bright-white */
+.dark .text-neutral-900,
+.dark .text-neutral-800,
+.dark .text-neutral-700,
+.dark .text-gray-900,
+.dark .text-slate-800,
+.dark .dark\:text-neutral-100,
+.dark .dark\:text-neutral-200 {
+  color: #ffffff !important;
+}
+
+/* Brand links become glowing Gold in dark mode */
+.dark .text-indigo-600,
+.dark .text-indigo-650,
+.dark .text-indigo-500,
+.dark .dark\:text-indigo-400,
+.dark .text-violet-600,
+.dark .text-emerald-600,
+.dark .text-sky-600,
+.dark .text-blue-600 {
+  color: var(--brand-gold) !important;
+}
+
+/* Dynamic Hover states inside dark panels */
+.dark .hover\:bg-slate-50\/50:hover,
+.dark .hover\:bg-neutral-800\/30:hover,
+.dark .hover\:bg-indigo-50:hover,
+.dark .hover\:bg-sky-50:hover,
+.dark .hover\:bg-neutral-50:hover,
+.dark .hover\:bg-gray-50:hover,
+.dark .hover\:bg-slate-50:hover,
+.dark .hover\:bg-rose-50:hover,
+.dark .hover\:bg-neutral-100:hover,
+.dark .hover\:bg-gray-100:hover,
+.dark .hover\:bg-indigo-100:hover,
+.dark tr:hover {
+  background-color: var(--brand-navy-medium) !important;
+  color: #ffffff !important;
+}
+
+/* Tab indicator highlight colors */
+.dark .border-indigo-600,
+.dark .dark\:border-indigo-400 {
+  border-color: var(--brand-gold) !important;
+  color: var(--brand-gold) !important;
+}
+
+/* Action button overrides inside dark mode: Bold Gold accent with Navy text for absolute outstanding readability! */
+.dark button.bg-indigo-600,
+.dark button.bg-indigo-650,
+.dark button.bg-linear-to-r,
+.dark .bg-indigo-650,
+.dark .bg-indigo-600,
+.dark .bg-indigo-700,
+.dark .bg-emerald-600,
+.dark .bg-violet-600,
+.dark .bg-indigo-600\/90 {
+  background-color: var(--brand-gold) !important;
+  background-image: none !important;
+  color: var(--brand-navy) !important;
+  font-weight: 800 !important;
+  border-color: var(--brand-gold) !important;
+  box-shadow: 0 4px 10px rgba(240, 165, 0, 0.2) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+}
+
+.dark button.bg-indigo-600:hover,
+.dark button.bg-indigo-650:hover,
+.dark .bg-indigo-600:hover,
+.dark .bg-indigo-650:hover,
+.dark .bg-indigo-700:hover {
+  background-color: var(--brand-gold-hover) !important;
+  border-color: var(--brand-gold-hover) !important;
+  color: var(--brand-navy) !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 6px 14px rgba(240, 165, 0, 0.35) !important;
+}
+
+/* Active tab state toggle styles for dark dashboard widgets */
+.dark .view-toggle-active {
+  background-color: var(--brand-gold) !important;
+  color: var(--brand-navy) !important;
+}
+
+/* Secondary Button designs in dark mode */
+.dark button.border-neutral-300,
+.dark button.border-neutral-250,
+.dark .border-neutral-250,
+.dark .border-neutral-350 {
+  background-color: var(--brand-navy-medium) !important;
+  color: #ffffff !important;
+  border-color: #1f3d6b !important;
+}
+
+.dark button.border-neutral-300:hover,
+.dark button.border-neutral-250:hover {
+  background-color: #1b3866 !important;
+  border-color: #1f3d6b !important;
+  color: #ffffff !important;
+}
+
+/* Badges / Accent elements highlighting standard data tags */
+.dark .bg-indigo-50,
+.dark .bg-violet-50,
+.dark .bg-sky-50,
+.dark .bg-indigo-600\/10 {
+  background-color: rgba(240, 165, 0, 0.12) !important;
+  color: var(--brand-gold) !important;
+  border: 1px solid rgba(240, 165, 0, 0.25) !important;
+}
+
+.dark .text-indigo-850,
+.dark .dark\:text-indigo-200 {
+  color: var(--brand-gold) !important;
+}
+
+/* Optimized status / notification messages within the dark theme */
+.dark .bg-emerald-50,
+.dark .bg-emerald-950\/40,
+.dark .dark\:bg-emerald-950\/40 {
+  background-color: #10332d !important;
+  border-color: #14725d !important;
+  color: #34d399 !important;
+}
+
+.dark .bg-emerald-50 p,
+.dark .bg-emerald-50 span,
+.dark .bg-emerald-50 div,
+.dark .bg-emerald-950\/40 p,
+.dark .bg-emerald-950\/40 span,
+.dark .bg-emerald-950\/40 div {
+  color: #34d399 !important;
+}
+
+.dark .bg-rose-50,
+.dark .dark\:bg-rose-950\/45 {
+  background-color: #3b0f17 !important;
+  border-color: #7f1d1d !important;
+  color: #fca5a5 !important;
+}
+
+.dark .bg-rose-50 p,
+.dark .bg-rose-50 span,
+.dark .bg-rose-50 div,
+.dark .dark\:bg-rose-950\/45 p,
+.dark .dark\:bg-rose-950\/45 span,
+.dark .dark\:bg-rose-950\/45 div {
+  color: #fca5a5 !important;
+}

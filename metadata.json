@@ -1,0 +1,6 @@
+{
+  "name": "Evergreen Scheduling Hub",
+  "description": "An elegant, multi-industry appointment booking platform with interactive calendar scheduling, simulated payments checkout, and detailed reminder workspace.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
